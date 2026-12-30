@@ -180,7 +180,9 @@ test.describe('Image framing', () => {
     const usage = page.locator('[data-image-framing-usage]').first()
     // The server renders the button before React listens to it; the previews
     // only appear once the client has loaded the image, so it's safe to click then.
-    await expect(usage.locator('[data-framing-preview-strip="compact"]')).toBeVisible({ timeout: 30_000 })
+    await expect(usage.locator('[data-framing-preview-strip="compact"]')).toBeVisible({
+      timeout: 30_000,
+    })
     await usage.getByRole('button', { name: 'Crop differently for the hero' }).click()
     const drawer = page.locator('[data-image-framing-drawer]')
     await expect(drawer).toBeVisible()
