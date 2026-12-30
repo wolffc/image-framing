@@ -177,11 +177,11 @@ test.describe('Image framing', () => {
   test('lets a usage crop wider than the media crop', async ({ browser }) => {
     const page = await admin(browser)
     await open(page, `/admin/collections/pages/${pageId}`)
-    await page
-      .locator('[data-image-framing-usage]')
-      .first()
-      .getByRole('button', { name: 'Crop differently for the hero' })
-      .click()
+    const usage = page.locator('[data-image-framing-usage]').first()
+    // The server renders the button before React listens to it; the previews
+    // only appear once the client has loaded the image, so it's safe to click then.
+    await expect(usage.locator('[data-framing-preview-strip="compact"]')).toBeVisible({ timeout: 30_000 })
+    await usage.getByRole('button', { name: 'Crop differently for the hero' }).click()
     const drawer = page.locator('[data-image-framing-drawer]')
     await expect(drawer).toBeVisible()
 
